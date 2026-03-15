@@ -6,13 +6,14 @@
 \usepackage{hyperref}
 \usepackage{xcolor}
 \usepackage{enumitem}
+\usepackage{amssymb}
 \usepackage{booktabs}
 \usepackage{float}
 \usepackage{parskip}
 \usepackage{fancyhdr}
 
 % --- TikZ Libraries ---
-\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds, calc, matrix}
+\usetikzlibrary{arrows, arrows.meta, positioning, shapes.geometric, fit, backgrounds, calc, matrix}
 
 % --- Color Palette ---
 \definecolor{sciblue}{HTML}{2B6CB0}
@@ -68,16 +69,16 @@
     font=\footnotesize, text=scigray, align=center
   },
   arrowstyle/.style={
-    ->{Stealth[length=6pt]}, line width=0.8pt, color=scigray
+    -stealth, line width=0.8pt, color=scigray
   },
   arrowblue/.style={
-    ->{Stealth[length=6pt]}, line width=0.8pt, color=sciblue
+    -stealth, line width=0.8pt, color=sciblue
   },
   arrowred/.style={
-    ->{Stealth[length=5pt]}, line width=0.7pt, color=scired, dashed
+    -stealth, line width=0.7pt, color=scired, dashed
   },
   arrowgreen/.style={
-    ->{Stealth[length=6pt]}, line width=0.8pt, color=scigreen
+    -stealth, line width=0.8pt, color=scigreen
   },
   tierbox/.style={
     rectangle, rounded corners=4pt, draw=#1, fill=#1!6,
@@ -139,9 +140,9 @@ The SciAi data model centers on four entity types that form a directed research 
 
   % Edges
   \draw[arrowblue, line width=1.2pt] (Q) -- node[above, font=\small, text=sciblue]{\textsf{motivates}} (H);
-  \draw[-{Stealth[length=7pt]}, line width=1.2pt, color=scipurple] (H) -- node[right, font=\small, text=scipurple]{\textsf{tested\_by}} (E);
+  \draw[-stealth, line width=1.2pt, color=scipurple] (H) -- node[right, font=\small, text=scipurple]{\textsf{tested\_by}} (E);
   \draw[arrowgreen, line width=1.2pt] (E) -- node[below, font=\small, text=scigreen]{\textsf{produces}} (F);
-  \draw[-{Stealth[length=7pt]}, line width=1.2pt, color=scired] (F) -- node[left, font=\small, text=scired]{\textsf{answers}} (Q);
+  \draw[-stealth, line width=1.2pt, color=scired] (F) -- node[left, font=\small, text=scired]{\textsf{answers}} (Q);
 
   % Cross-references annotation
   \node[font=\tiny\itshape, text=scigray, below=0.3cm of E, text width=5cm, align=center]
@@ -182,7 +183,7 @@ The SciAi data model centers on four entity types that form a directed research 
     {doctor.cjs};
 
   % Arrows
-  \draw[{Stealth[length=6pt]}-{Stealth[length=6pt]}, line width=1pt, color=scigray]
+  \draw[stealth-stealth, line width=1pt, color=scigray]
     (journal) -- node[above, font=\footnotesize, text=scigray]{CLI keeps in sync} (mdfiles);
   \draw[arrowred] (doctor) -- node[left, font=\tiny, text=scired, pos=0.3]{validates} (journal);
   \draw[arrowred] (doctor) -- node[right, font=\tiny, text=scired, pos=0.3]{validates} (mdfiles);
@@ -330,13 +331,13 @@ The state machine is the core domain logic governing the experiment lifecycle. S
   \draw[arrowred, line width=0.9pt] (interpreting.south) -- ++(0,-0.5) -| node[near start, below, font=\tiny, text=scired]{fail} (failed.south);
 
   % Recovery paths
-  \draw[-{Stealth[length=6pt]}, line width=1pt, color=sciorange, densely dotted]
+  \draw[-stealth, line width=1pt, color=sciorange, densely dotted]
     (failed) -- node[above, font=\tiny, text=sciorange]{replan} (designed);
-  \draw[-{Stealth[length=6pt]}, line width=1pt, color=sciorange, densely dotted]
+  \draw[-stealth, line width=1pt, color=sciorange, densely dotted]
     (failed.east) -- ++(0.5,0) |- node[near end, above, font=\tiny, text=sciorange]{retry} (running.south east);
 
   % Re-run loop
-  \draw[-{Stealth[length=6pt]}, line width=1pt, color=scipurple, densely dash dot]
+  \draw[-stealth, line width=1pt, color=scipurple, densely dash dot]
     (analyzed.north) -- ++(0,0.5) -| node[near start, above, font=\tiny, text=scipurple]{re-run} (running.north);
 
   % Legend
@@ -480,28 +481,28 @@ sci-research-synthesizer& $\checkmark$ & $\checkmark$ & & $\checkmark$ & $\check
   % Channels
   \node[rectangle, rounded corners=3pt, draw=sciblue, fill=scibluelt,
         minimum width=2.8cm, minimum height=0.8cm,
-        font=\footnotesize, text=sciblue, above left=1.5cm and 0.5cm of agent] (claude)
+        font=\footnotesize, text=sciblue, align=center, above left=1.5cm and 0.5cm of agent] (claude)
     {\textbf{CLAUDE.md}\\[-1pt]\tiny Project conventions};
 
   \node[rectangle, rounded corners=3pt, draw=scigreen, fill=scigreenbg,
         minimum width=2.8cm, minimum height=0.8cm,
-        font=\footnotesize, text=scigreen, above right=1.5cm and 0.5cm of agent] (toolkit)
+        font=\footnotesize, text=scigreen, align=center, above right=1.5cm and 0.5cm of agent] (toolkit)
     {\textbf{Toolkits}\\[-1pt]\tiny MANIFEST.json registry};
 
   \node[rectangle, rounded corners=3pt, draw=scipurple, fill=scipurplebg,
         minimum width=2.8cm, minimum height=0.8cm,
-        font=\footnotesize, text=scipurple, below left=1.5cm and 0.5cm of agent] (research)
+        font=\footnotesize, text=scipurple, align=center, below left=1.5cm and 0.5cm of agent] (research)
     {\textbf{Research Files}\\[-1pt]\tiny SUMMARY.md, LOG};
 
   \node[rectangle, rounded corners=3pt, draw=scigray, fill=scigraybg,
         minimum width=2.8cm, minimum height=0.8cm,
-        font=\footnotesize, text=scigray, below right=1.5cm and 0.5cm of agent] (codebase)
+        font=\footnotesize, text=scigray, align=center, below right=1.5cm and 0.5cm of agent] (codebase)
     {\textbf{Codebase Context}\\[-1pt]\tiny architecture.md, stack.md};
 
   % Arrows
   \draw[arrowblue, line width=1pt] (claude) -- (agent);
   \draw[arrowgreen, line width=1pt] (toolkit) -- (agent);
-  \draw[-{Stealth[length=6pt]}, line width=1pt, color=scipurple] (research) -- (agent);
+  \draw[-stealth, line width=1pt, color=scipurple] (research) -- (agent);
   \draw[arrowstyle, line width=1pt] (codebase) -- (agent);
 
   % Labels
@@ -627,13 +628,13 @@ Workflows are the user-facing orchestrators that coordinate agents, CLI, and sta
 
   \draw[arrowred, line width=0.8pt] (run.south) -- ++(0,-0.5) -| (fail.north);
 
-  \draw[-{Stealth[length=5pt]}, line width=0.7pt, color=sciorange, densely dotted]
+  \draw[-stealth, line width=0.7pt, color=sciorange, densely dotted]
     (fail.west) -| node[near start, below, font=\tiny, text=sciorange]{replan} (plan.south);
-  \draw[-{Stealth[length=5pt]}, line width=0.7pt, color=sciorange, densely dotted]
+  \draw[-stealth, line width=0.7pt, color=sciorange, densely dotted]
     (fail.north west) -- ++(0,0.3) -| node[near end, right, font=\tiny, text=sciorange]{retry} (run.south east);
 
   % Re-run loop
-  \draw[-{Stealth[length=5pt]}, line width=0.7pt, color=scipurple, densely dash dot]
+  \draw[-stealth, line width=0.7pt, color=scipurple, densely dash dot]
     (analyze.north) -- ++(0,0.4) -| node[near start, above, font=\tiny, text=scipurple]{re-run} (run.north);
 
   % Legend
@@ -771,12 +772,12 @@ This section presents a single comprehensive diagram tying together all layers o
   % === KNOWLEDGE CHANNELS (side) ===
   \node[rectangle, rounded corners=3pt, draw=scipurple, fill=scipurplebg,
         minimum width=2cm, minimum height=0.6cm,
-        font=\tiny\bfseries, text=scipurple,
+        font=\tiny\bfseries, text=scipurple, align=center,
         right=0.8cm of ag] (kc) {4-Channel\\Discovery};
 
-  \draw[-{Stealth[length=4pt]}, line width=0.6pt, color=scipurple, dotted]
+  \draw[-stealth, line width=0.6pt, color=scipurple, dotted]
     (fs.east) -- ++(1.5,0) |- (kc.south);
-  \draw[-{Stealth[length=4pt]}, line width=0.6pt, color=scipurple, dotted]
+  \draw[-stealth, line width=0.6pt, color=scipurple, dotted]
     (kc.west) -- (ag.east);
 
 \end{tikzpicture}
