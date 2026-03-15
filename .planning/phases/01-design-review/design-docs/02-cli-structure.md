@@ -92,7 +92,7 @@ sci-tools.cjs generate-slug "My Title"
   - Long command names for domain operations
   - Does not match GSD's established pattern at all
 
-**Decision: [TBD]**
+**Decision: [A]**
 
 ---
 
@@ -191,7 +191,7 @@ research.cjs   -- research log (separate from journal)
   - Adds `entity.cjs` which has no GSD equivalent (GSD doesn't have a centralized entity file manager)
   - Over-engineering for v0.1.0 -- single-writer discipline can be enforced by convention without a separate module
 
-**Decision: [TBD]**
+**Decision: [A]**
 
 ---
 
@@ -275,7 +275,7 @@ function atomicWriteJSON(filePath, data) {
   - May be over-engineering for v0.1.0 -- concurrent journal.json writes require two agents to be mutating journal state simultaneously, which the workflow layer should prevent
   - `fs.openSync(path, 'wx')` is advisory only -- doesn't prevent `writeFileSync` from bypassing the lock
 
-**Decision: [TBD]**
+**Decision: [A]**
 
 ---
 
@@ -364,7 +364,7 @@ function output(result) {
   - Unconventional for CLI tools -- most tools use stderr only for errors
   - Not how GSD works -- diverges without clear benefit
 
-**Decision: [TBD]**
+**Decision: [B]**
 
 ---
 
@@ -433,7 +433,7 @@ Callers in GSD workflows check for errors by checking exit code (non-zero = erro
   - More complex error construction in every command
   - GSD's approach works fine -- this may be over-engineering
 
-**Decision: [TBD]**
+**Decision: [A]**
 
 ---
 
@@ -525,7 +525,7 @@ function nextId(prefix, journal) {
   - Doctor validation (DP6-A) catches journal/file drift -- but ID collision could happen before doctor runs
   - Slightly couples ID generation to journal.json structure
 
-**Decision: [TBD]**
+**Decision: [A]**
 
 ---
 
