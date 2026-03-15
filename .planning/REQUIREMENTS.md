@@ -9,7 +9,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Design Review
 
-- [ ] **DSGN-01**: Design document analyzing JSON state architecture (schemas for journal.json, state.json, config.json, experiment records) with finalized schemas
+- [x] **DSGN-01**: Design document analyzing JSON state architecture (schemas for journal.json, state.json, config.json, experiment records) with finalized schemas
 - [ ] **DSGN-02**: Design document analyzing agent architecture (domain-agnostic design, toolkit discovery protocol, agent-workflow-CLI interaction patterns)
 - [ ] **DSGN-03**: Design document analyzing CLI tool structure (command routing, lib module boundaries, atomic write implementation, output format)
 - [ ] **DSGN-04**: Design document analyzing workflow patterns (orchestration flow, context clearing points, AskUserQuestion usage, agent spawning, skill-workflow mapping)
@@ -142,7 +142,7 @@ Deferred to future release. Tracked but not in current roadmap.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DSGN-01 | Phase 1 | Pending |
+| DSGN-01 | Phase 1 | Complete |
 | DSGN-02 | Phase 1 | Pending |
 | DSGN-03 | Phase 1 | Pending |
 | DSGN-04 | Phase 1 | Pending |
