@@ -31,11 +31,14 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. CLI tool structure document specifies command routing, lib module boundaries, atomic write implementation, and output format conventions
   4. Workflow patterns document defines orchestration flow, context clearing points, AskUserQuestion usage, agent spawning rules, and skill-workflow mapping
   5. Experiment state machine document contains a complete transition table, re-run/replan semantics, versioning triggers, dependency graph validation rules, and resolution of the created-to-running shortcut question
-**Plans**: TBD
+**Plans:** 5 plans
 
 Plans:
-- [ ] 01-01: TBD
-- [ ] 01-02: TBD
+- [ ] 01-01-PLAN.md — JSON Schemas design document (DSGN-01)
+- [ ] 01-02-PLAN.md — CLI Structure design document (DSGN-03)
+- [ ] 01-03-PLAN.md — Experiment State Machine design document (DSGN-05)
+- [ ] 01-04-PLAN.md — Agent Architecture design document (DSGN-02)
+- [ ] 01-05-PLAN.md — Workflow Patterns design document (DSGN-04)
 
 ### Phase 2: CLI Tool and Templates
 **Goal**: A fully functional sci-tools.cjs CLI with all lib modules and templates exists, providing the state mutation gateway for all subsequent phases
@@ -129,7 +132,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Design Review | 0/? | Not started | - |
+| 1. Design Review | 0/5 | Not started | - |
 | 2. CLI Tool and Templates | 0/? | Not started | - |
 | 3. Foundation Agents, Workflows, and Skills | 0/? | Not started | - |
 | 4. Experiment Lifecycle Core | 0/? | Not started | - |
