@@ -4,7 +4,7 @@
 
 This document evaluates the data shapes proposed in `sciaiplan.md` for the four core JSON structures (`journal.json`, `state.json`, `config.json`) and individual entity records (Q/H/E/F markdown files with YAML frontmatter). It also addresses two structural questions: whether JSON should be the source of truth over markdown, and how entities should cross-reference each other.
 
-Each decision point presents `sciaiplan.md`'s proposal as one alternative alongside genuine alternatives. All "Decision: [TBD]" fields are for the user to fill in.
+Each decision point presents `sciaiplan.md`'s proposal as one alternative alongside genuine alternatives. All decisions have been reviewed and locked.
 
 ---
 
@@ -64,7 +64,7 @@ GSD uses `STATE.md` (markdown with YAML frontmatter) as the project state file, 
   - Loses the natural "one file per entity" organization that aids human navigation
   - Long-form sections (experiment method, analysis narrative) are awkward in JSON strings
 
-**Decision: [TBD]**
+**Decision: [A]**
 
 ---
 
@@ -156,7 +156,7 @@ GSD has no centralized journal. Tracking is distributed: `ROADMAP.md` lists phas
   - More complex mutation logic (add entity + add links as separate operations)
   - Less conventional -- most CLI tools embed references directly
 
-**Decision: [TBD]**
+**Decision: [A]**
 
 ---
 
@@ -246,7 +246,7 @@ GSD's `STATE.md` (ref: `~/.claude/get-shit-done/templates/state.md`) tracks: cur
   - Still duplicates key decisions
   - `open_threads` semantics remain unclear
 
-**Decision: [TBD]**
+**Decision: [C]**
 
 ---
 
@@ -342,7 +342,7 @@ Same as Alternative A but with documented extension points: `loadConfig()` merge
   - Users who want safety gates must wait
   - Risk of needing breaking config changes later if extension points aren't designed well
 
-**Decision: [TBD]**
+**Decision: [C]**
 
 ---
 
@@ -437,7 +437,7 @@ updated: 2026-03-14
   - If history directory is deleted or corrupted, version information is lost
   - Harder to determine version without filesystem access (e.g., reading only the frontmatter)
 
-**Decision: [TBD]**
+**Decision: [A]**
 
 ---
 
@@ -497,7 +497,7 @@ GSD avoids this dual-source problem by having no centralized index. Each artifac
   - Cache invalidation is the classic hard problem -- when to rebuild?
   - Write operations must update both (same dual-write issue) or accept stale cache
 
-**Decision: [TBD]**
+**Decision: [A]**
 
 ---
 
@@ -552,7 +552,7 @@ GSD's cross-referencing is minimal and unidirectional: plans reference a phase b
   - Every relationship query requires reading journal.json
   - More complex data model for a v0.1.0 tool
 
-**Decision: [TBD]**
+**Decision: [A]**
 
 ---
 
