@@ -117,7 +117,7 @@ const VALID_TRANSITIONS = {
   - Risk of experiments bypassing important steps (skipping design, reopening completed work)
   - Workflows (plan 05) must handle more paths, increasing orchestration complexity
 
-**Decision: [TBD]**
+**Decision: [B]**
 
 ---
 
@@ -183,7 +183,7 @@ GSD requires every plan to be reviewed by a plan-checker before execution (see `
   - Blurs the line between quick tasks and quick experiments (SciAi already has quick tasks for ad-hoc work)
   - More schema complexity (new `experiment_type` field not in locked DP5-A frontmatter)
 
-**Decision: [TBD]**
+**Decision: [C]**
 
 ---
 
@@ -246,7 +246,7 @@ GSD has no concept of re-running a plan. Plans execute once; if they fail, the e
   - Harder to see the full history of one "logical experiment" (must follow the chain)
   - Increases journal.json size with many small linked experiments
 
-**Decision: [TBD]**
+**Decision: [A]**
 
 ---
 
@@ -303,7 +303,7 @@ GSD has no replan concept. If a GSD plan's execution fails (e.g., pre-commit hoo
   - The `failed` state becomes truly terminal (same concerns as `complete` terminality)
   - Adds `supersedes` field not in locked DP5-A frontmatter
 
-**Decision: [TBD]**
+**Decision: [A]**
 
 ---
 
@@ -360,7 +360,7 @@ GSD's executor handles retry implicitly: if a task fails due to a pre-commit hoo
   - Forces users through the plan step even when the plan is unchanged
   - Conflates "rethink the approach" with "fix the environment and try again"
 
-**Decision: [TBD]**
+**Decision: [B]**
 
 ---
 
@@ -418,7 +418,7 @@ GSD tracks versions through SUMMARY.md files (each completed plan has one), not 
   - Doctor fix direction is ambiguous: should counter match files, or should missing files be flagged?
   - Over-engineering for a counter that increments rarely
 
-**Decision: [TBD]**
+**Decision: [A]**
 
 ---
 
@@ -479,7 +479,7 @@ GSD's dependency model is simpler: plans declare `depends_on` in frontmatter (ot
   - If dependencies are updated post-creation (via `experimentUpdateDependency`), the creation-time validation is no longer sufficient -- the update function must also validate
   - "Trust at runtime" assumes no non-CLI mutations, which doctor exists to catch
 
-**Decision: [TBD]**
+**Decision: [A]**
 
 ---
 
@@ -570,7 +570,7 @@ function findCycle(expId, dependsOn, allExperiments) {
   - More complex implementation for a v0.1.0 tool
   - The execution order byproduct is useful only if SciAi supports automated multi-experiment scheduling (not planned for v0.1.0)
 
-**Decision: [TBD]**
+**Decision: [B]**
 
 ---
 
@@ -627,7 +627,7 @@ GSD's `cmdPhaseComplete` (phase.cjs lines 701-890) treats phase completion as pe
   - Finding/hypothesis updates from the first completion still face the same invalidation issue as Alternative B
   - A "completed but reopened for analysis" experiment has ambiguous status for external consumers
 
-**Decision: [TBD]**
+**Decision: [A]**
 
 ---
 

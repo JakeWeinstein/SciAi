@@ -13,7 +13,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **DSGN-02**: Design document analyzing agent architecture (domain-agnostic design, toolkit discovery protocol, agent-workflow-CLI interaction patterns)
 - [x] **DSGN-03**: Design document analyzing CLI tool structure (command routing, lib module boundaries, atomic write implementation, output format)
 - [ ] **DSGN-04**: Design document analyzing workflow patterns (orchestration flow, context clearing points, AskUserQuestion usage, agent spawning, skill-workflow mapping)
-- [ ] **DSGN-05**: Design document analyzing experiment state machine (transition table, re-run/replan semantics, versioning triggers, dependency graph validation)
+- [x] **DSGN-05**: Design document analyzing experiment state machine (transition table, re-run/replan semantics, versioning triggers, dependency graph validation)
 
 ### CLI Tool
 
@@ -146,7 +146,7 @@ Deferred to future release. Tracked but not in current roadmap.
 | DSGN-02 | Phase 1 | Pending |
 | DSGN-03 | Phase 1 | Complete |
 | DSGN-04 | Phase 1 | Pending |
-| DSGN-05 | Phase 1 | Pending |
+| DSGN-05 | Phase 1 | Complete |
 | CLI-01 | Phase 2 | Pending |
 | CLI-02 | Phase 2 | Pending |
 | CLI-03 | Phase 2 | Pending |

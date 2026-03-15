@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 01-02-PLAN.md
-last_updated: "2026-03-15T04:30:41.942Z"
-last_activity: 2026-03-15 -- Completed 01-01 JSON Schemas design document
+stopped_at: Completed 01-03-PLAN.md
+last_updated: "2026-03-15T20:27:36.773Z"
+last_activity: 2026-03-15 -- Completed 01-03 Experiment State Machine design document
 progress:
   total_phases: 6
   completed_phases: 0
   total_plans: 5
-  completed_plans: 2
-  percent: 40
+  completed_plans: 3
+  percent: 60
 ---
 
 # Project State
@@ -26,24 +26,24 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 ## Current Position
 
 Phase: 1 of 6 (Design Review)
-Plan: 2 of 5 in current phase (01-02 complete)
+Plan: 3 of 5 in current phase (01-03 complete)
 Status: Executing phase 1
-Last activity: 2026-03-14 -- Completed 01-02 CLI Structure design document
+Last activity: 2026-03-15 -- Completed 01-03 Experiment State Machine design document
 
-Progress: [████░░░░░░] 40%
+Progress: [██████░░░░] 60%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
-- Average duration: ~12 min
-- Total execution time: 0.38 hours
+- Total plans completed: 3
+- Average duration: ~10 min
+- Total execution time: 0.52 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 1. Design Review | 2/5 | ~23 min | ~12 min |
+| 1. Design Review | 3/5 | ~31 min | ~10 min |
 
 **Recent Trend:**
 - Last 5 plans: -
@@ -74,6 +74,15 @@ Recent decisions affecting current work:
 - Output format: JSON default + --raw flag, GSD dual-mode pattern (01-02 DP4-B)
 - Error handling: simple binary exit codes 0/1 (01-02 DP5-A)
 - ID generation: max-scan of directory, stateless and self-healing (01-02 DP6-A)
+- Transition map: reduced set removing created->failed and interpreting->failed (01-03 DP1-B)
+- Created-to-running shortcut: quick experiment type with separate 4-state lifecycle (01-03 DP2-C)
+- Re-run: creates new version with full history snapshot (01-03 DP3-A)
+- Replan: full version snapshot including FAILURE.md (01-03 DP4-A)
+- Retry: attempt counter tracks retries without version increment (01-03 DP5-B)
+- Version counter: integer in frontmatter with O(1) lookup (01-03 DP6-A)
+- Dependency validation: creation-time + runtime + doctor, defense in depth (01-03 DP7-A)
+- Cycle detection: DFS with path tracking, reports exact cycle path (01-03 DP8-B)
+- Terminal state: complete is final, revisit via new linked experiment (01-03 DP9-A)
 
 ### Pending Todos
 
@@ -85,6 +94,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-14
-Stopped at: Completed 01-02-PLAN.md
-Resume file: .planning/phases/01-design-review/01-02-SUMMARY.md
+Last session: 2026-03-15
+Stopped at: Completed 01-03-PLAN.md
+Resume file: .planning/phases/01-design-review/01-03-SUMMARY.md
