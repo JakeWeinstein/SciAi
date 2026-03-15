@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 01-04-PLAN.md
-last_updated: "2026-03-15T20:48:30Z"
-last_activity: 2026-03-15 -- Completed 01-04 Agent Architecture design document
+stopped_at: Completed 01-05-PLAN.md (Phase 1 complete)
+last_updated: "2026-03-15T21:19:07Z"
+last_activity: 2026-03-15 -- Completed 01-05 Workflow Patterns design document (Phase 1 complete)
 progress:
   total_phases: 6
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 5
-  completed_plans: 4
-  percent: 80
+  completed_plans: 5
+  percent: 100
 ---
 
 # Project State
@@ -25,25 +25,25 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 
 ## Current Position
 
-Phase: 1 of 6 (Design Review)
-Plan: 4 of 5 in current phase (01-04 complete)
-Status: Executing phase 1
-Last activity: 2026-03-15 -- Completed 01-04 Agent Architecture design document
+Phase: 1 of 6 (Design Review) -- COMPLETE
+Plan: 5 of 5 in current phase (all complete)
+Status: Phase 1 complete -- ready for implementation planning
+Last activity: 2026-03-15 -- Completed 01-05 Workflow Patterns design document
 
-Progress: [████████░░] 80%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
-- Average duration: ~9 min
-- Total execution time: 0.60 hours
+- Total plans completed: 5
+- Average duration: ~8 min
+- Total execution time: 0.63 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 1. Design Review | 4/5 | ~36 min | ~9 min |
+| 1. Design Review | 5/5 | ~38 min | ~8 min |
 
 **Recent Trend:**
 - Last 5 plans: -
@@ -89,6 +89,13 @@ Recent decisions affecting current work:
 - Agent permissions: GSD-matched, all agents get Write, Edit/WebSearch added selectively (01-04 DP4-C)
 - Write scope: instruction-based restriction for researcher, no tooling enforcement (01-04 DP5-A)
 - Agent spawning: workflow-mediated via Agent tool, no agent-to-agent spawning (01-04 DP6-A)
+- Workflow tiers: complexity-tiered -- thin (CLI-only) vs orchestration (agent coordination) (01-05 DP1-B)
+- Context clearing: clear before heavy agents only, preserve conversational flow (01-05 DP2-A)
+- AskUserQuestion: GSD-matched patterns -- multiSelect, single-select, confirmation, freeform fallback (01-05 DP3-A)
+- Agent spawning rules: deferred for further discussion (01-05 DP4)
+- Skill-workflow mapping: 1:1 with shared utility module for common patterns (01-05 DP5-C)
+- Discussion optionality: config toggle + --no-discuss flag + CONTEXT.md existence prompt (01-05 DP6-A)
+- All 3 pending PROJECT.md decisions resolved: JSON source of truth, domain-agnostic agents, GSD pattern adaptation
 
 ### Pending Todos
 
@@ -101,5 +108,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-15
-Stopped at: Completed 01-04-PLAN.md
-Resume file: .planning/phases/01-design-review/01-04-SUMMARY.md
+Stopped at: Completed 01-05-PLAN.md (Phase 1 Design Review complete)
+Resume file: .planning/phases/01-design-review/01-05-SUMMARY.md
