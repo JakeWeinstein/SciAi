@@ -1,0 +1,800 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Packages ---
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{tikz}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+
+% --- TikZ Libraries ---
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds, calc, matrix}
+
+% --- Color Palette ---
+\definecolor{sciblue}{HTML}{2B6CB0}
+\definecolor{scibluelt}{HTML}{BEE3F8}
+\definecolor{scigreen}{HTML}{276749}
+\definecolor{scigreenbg}{HTML}{C6F6D5}
+\definecolor{scired}{HTML}{C53030}
+\definecolor{sciredbg}{HTML}{FED7D7}
+\definecolor{scigray}{HTML}{4A5568}
+\definecolor{scigraybg}{HTML}{E2E8F0}
+\definecolor{sciorange}{HTML}{C05621}
+\definecolor{sciorangebg}{HTML}{FEEBC8}
+\definecolor{scipurple}{HTML}{6B46C1}
+\definecolor{scipurplebg}{HTML}{E9D8FD}
+
+% --- Hyperref setup ---
+\hypersetup{
+  colorlinks=true,
+  linkcolor=sciblue,
+  urlcolor=sciblue,
+  citecolor=sciblue,
+  pdftitle={SciAi Framework: Architecture and Workflow Reference},
+  pdfauthor={SciAi Project}
+}
+
+% --- Header/Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{scigray}{SciAi Framework}}
+\fancyhead[R]{\small\textcolor{scigray}{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% --- TikZ Styles ---
+\tikzset{
+  entity/.style={
+    rectangle, rounded corners=4pt, draw=#1, fill=#1!10,
+    minimum width=2.2cm, minimum height=1cm,
+    font=\small\bfseries, text=#1, align=center
+  },
+  state/.style={
+    rectangle, rounded corners=6pt, draw=#1, fill=#1!8,
+    minimum width=2.4cm, minimum height=0.9cm,
+    font=\small\bfseries, text=#1, align=center, line width=1pt
+  },
+  layer/.style={
+    rectangle, rounded corners=3pt, draw=#1, fill=#1!8,
+    minimum width=11cm, minimum height=1cm,
+    font=\small\bfseries, text=#1, align=center, line width=0.8pt
+  },
+  process/.style={
+    rectangle, rounded corners=3pt, draw=scigray, fill=scigraybg,
+    minimum width=2cm, minimum height=0.7cm,
+    font=\footnotesize, text=scigray, align=center
+  },
+  arrowstyle/.style={
+    ->{Stealth[length=6pt]}, line width=0.8pt, color=scigray
+  },
+  arrowblue/.style={
+    ->{Stealth[length=6pt]}, line width=0.8pt, color=sciblue
+  },
+  arrowred/.style={
+    ->{Stealth[length=5pt]}, line width=0.7pt, color=scired, dashed
+  },
+  arrowgreen/.style={
+    ->{Stealth[length=6pt]}, line width=0.8pt, color=scigreen
+  },
+  tierbox/.style={
+    rectangle, rounded corners=4pt, draw=#1, fill=#1!6,
+    minimum width=5cm, text width=4.6cm,
+    font=\footnotesize, text=scigray, align=left, inner sep=6pt
+  },
+}
+
+\begin{document}
+
+% ============================================================
+% TITLE PAGE
+% ============================================================
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+
+{\Huge\bfseries\textcolor{sciblue}{SciAi Framework}}\\[0.5cm]
+{\LARGE\textcolor{scigray}{Architecture and Workflow Reference}}\\[2cm]
+
+{\large A visual guide to the data model, CLI structure, experiment lifecycle,\\
+agent architecture, and workflow orchestration patterns.}\\[3cm]
+
+\begin{tikzpicture}
+  \node[entity=sciblue] (q) at (0,0) {Question};
+  \node[entity=scipurple] (h) at (3.5,0) {Hypothesis};
+  \node[entity=sciorange] (e) at (7,0) {Experiment};
+  \node[entity=scigreen] (f) at (10.5,0) {Finding};
+  \draw[arrowblue] (q) -- node[above, font=\tiny\itshape, text=scigray]{motivates} (h);
+  \draw[arrowstyle] (h) -- node[above, font=\tiny\itshape, text=scigray]{tested by} (e);
+  \draw[arrowgreen] (e) -- node[above, font=\tiny\itshape, text=scigray]{produces} (f);
+  \draw[arrowstyle, bend left=30] (f) to node[below, font=\tiny\itshape, text=scigray]{answers} (q);
+\end{tikzpicture}
+
+\vfill
+{\large\textcolor{scigray}{March 2026}}\\[0.3cm]
+{\small\textcolor{scigray}{Derived from Phase 1 Design Review --- 5 locked design documents}}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ============================================================
+% SECTION 1: DATA MODEL
+% ============================================================
+\section{Data Model and Entity Relationships}
+
+The SciAi data model centers on four entity types that form a directed research graph. Each entity is stored as a markdown file with YAML frontmatter, while \texttt{journal.json} maintains a centralized index with four parallel arrays. The dual-source pattern (JSON index + markdown detail files) is validated by the \texttt{doctor} subsystem.
+
+% --- Diagram 1: Entity Relationship Graph ---
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=3.5cm]
+  % Nodes
+  \node[entity=sciblue] (Q) {Q\\Question};
+  \node[entity=scipurple, right=of Q] (H) {H\\Hypothesis};
+  \node[entity=sciorange, below=2.5cm of H] (E) {E\\Experiment};
+  \node[entity=scigreen, below=2.5cm of Q] (F) {F\\Finding};
+
+  % Edges
+  \draw[arrowblue, line width=1.2pt] (Q) -- node[above, font=\small, text=sciblue]{\textsf{motivates}} (H);
+  \draw[-{Stealth[length=7pt]}, line width=1.2pt, color=scipurple] (H) -- node[right, font=\small, text=scipurple]{\textsf{tested\_by}} (E);
+  \draw[arrowgreen, line width=1.2pt] (E) -- node[below, font=\small, text=scigreen]{\textsf{produces}} (F);
+  \draw[-{Stealth[length=7pt]}, line width=1.2pt, color=scired] (F) -- node[left, font=\small, text=scired]{\textsf{answers}} (Q);
+
+  % Cross-references annotation
+  \node[font=\tiny\itshape, text=scigray, below=0.3cm of E, text width=5cm, align=center]
+    {Bidirectional ID arrays (DP7-A):\\each entity stores references to related entities};
+\end{tikzpicture}
+\caption{Entity relationship graph --- the four core SciAi entity types with labeled directed edges showing the research cycle.}
+\label{fig:entity-graph}
+\end{figure}
+
+% --- Diagram 2: Dual-Source Data Architecture ---
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.8cm]
+  % JSON Index
+  \node[rectangle, rounded corners=4pt, draw=sciblue, fill=scibluelt,
+        minimum width=4cm, minimum height=2.5cm, align=center, font=\small] (journal)
+    {\textbf{journal.json}\\[3pt]
+     \footnotesize\texttt{questions: [\ldots]}\\
+     \footnotesize\texttt{hypotheses: [\ldots]}\\
+     \footnotesize\texttt{experiments: [\ldots]}\\
+     \footnotesize\texttt{findings: [\ldots]}};
+
+  % Markdown files
+  \node[rectangle, rounded corners=4pt, draw=scigreen, fill=scigreenbg,
+        minimum width=4cm, minimum height=2.5cm, align=center, font=\small,
+        right=3cm of journal] (mdfiles)
+    {\textbf{Entity .md Files}\\[3pt]
+     \footnotesize Q001.md, H001.md\\
+     \footnotesize E001.md, F001.md\\
+     \footnotesize (YAML frontmatter\\
+     \footnotesize + detailed content)};
+
+  % Doctor
+  \node[rectangle, rounded corners=6pt, draw=scired, fill=sciredbg,
+        minimum width=3cm, minimum height=0.8cm,
+        font=\small\bfseries, text=scired, align=center,
+        below=1.5cm of $(journal)!0.5!(mdfiles)$] (doctor)
+    {doctor.cjs};
+
+  % Arrows
+  \draw[{Stealth[length=6pt]}-{Stealth[length=6pt]}, line width=1pt, color=scigray]
+    (journal) -- node[above, font=\footnotesize, text=scigray]{CLI keeps in sync} (mdfiles);
+  \draw[arrowred] (doctor) -- node[left, font=\tiny, text=scired, pos=0.3]{validates} (journal);
+  \draw[arrowred] (doctor) -- node[right, font=\tiny, text=scired, pos=0.3]{validates} (mdfiles);
+
+  % Labels
+  \node[font=\tiny\itshape, text=scigray, above=0.1cm of journal]{Index (fast queries)};
+  \node[font=\tiny\itshape, text=scigray, above=0.1cm of mdfiles]{Detail (rich content)};
+\end{tikzpicture}
+\caption{Dual-source data architecture --- \texttt{journal.json} as the fast query index, markdown entity files as the rich detail layer, with \texttt{doctor.cjs} validating consistency between them (DP1-A, DP6-A).}
+\label{fig:dual-source}
+\end{figure}
+
+\textbf{Key decisions:} JSON source of truth (DP1-A). Four parallel arrays by entity type (DP2-A). Bidirectional ID arrays for cross-referencing (DP7-A).
+
+\newpage
+
+% ============================================================
+% SECTION 2: CLI STRUCTURE
+% ============================================================
+\section{CLI Tool Structure}
+
+The CLI tool \texttt{sci-tools.cjs} is the mutation gateway --- all state changes flow through it. It uses group-based dispatch where every command follows the pattern \texttt{sci-tools.cjs <group> <subcommand> [args]}, routing to one of 9 lib modules.
+
+% --- Diagram 3: Command Routing ---
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.6cm and 1.2cm]
+  % Entry point
+  \node[rectangle, rounded corners=6pt, draw=sciblue, fill=scibluelt,
+        minimum width=3.2cm, minimum height=0.9cm,
+        font=\small\bfseries, text=sciblue] (entry) {sci-tools.cjs};
+
+  % Dispatch
+  \node[diamond, draw=scigray, fill=scigraybg, aspect=2.5,
+        font=\footnotesize\bfseries, text=scigray,
+        below=1cm of entry] (dispatch) {group dispatch};
+
+  \draw[arrowstyle] (entry) -- (dispatch);
+
+  % Groups
+  \node[process, below left=1.2cm and 3.5cm of dispatch] (g1) {journal};
+  \node[process, right=0.3cm of g1] (g2) {state};
+  \node[process, right=0.3cm of g2] (g3) {experiment};
+  \node[process, right=0.3cm of g3] (g4) {config};
+  \node[process, right=0.3cm of g4] (g5) {toolkit};
+  \node[process, right=0.3cm of g5] (g6) {doctor};
+  \node[process, right=0.3cm of g6] (g7) {render};
+  \node[process, right=0.3cm of g7] (g8) {research};
+  \node[process, right=0.3cm of g8] (g9) {quick};
+
+  % Arrows from dispatch
+  \foreach \g in {g1,g2,g3,g4,g5,g6,g7,g8,g9} {
+    \draw[arrowstyle] (dispatch) -- (\g);
+  }
+
+  % Lib modules
+  \node[rectangle, rounded corners=2pt, draw=scigreen, fill=scigreenbg,
+        font=\tiny, text=scigreen, below=0.5cm of g1] (l1) {journal.cjs};
+  \node[rectangle, rounded corners=2pt, draw=scigreen, fill=scigreenbg,
+        font=\tiny, text=scigreen, below=0.5cm of g2] (l2) {state.cjs};
+  \node[rectangle, rounded corners=2pt, draw=scigreen, fill=scigreenbg,
+        font=\tiny, text=scigreen, below=0.5cm of g3] (l3) {experiment.cjs};
+  \node[rectangle, rounded corners=2pt, draw=scigreen, fill=scigreenbg,
+        font=\tiny, text=scigreen, below=0.5cm of g4] (l4) {config.cjs};
+  \node[rectangle, rounded corners=2pt, draw=scigreen, fill=scigreenbg,
+        font=\tiny, text=scigreen, below=0.5cm of g5] (l5) {toolkit.cjs};
+  \node[rectangle, rounded corners=2pt, draw=scigreen, fill=scigreenbg,
+        font=\tiny, text=scigreen, below=0.5cm of g6] (l6) {doctor.cjs};
+  \node[rectangle, rounded corners=2pt, draw=scigreen, fill=scigreenbg,
+        font=\tiny, text=scigreen, below=0.5cm of g7] (l7) {render.cjs};
+  \node[rectangle, rounded corners=2pt, draw=scigreen, fill=scigreenbg,
+        font=\tiny, text=scigreen, below=0.5cm of g8] (l8) {research.cjs};
+  \node[rectangle, rounded corners=2pt, draw=scigreen, fill=scigreenbg,
+        font=\tiny, text=scigreen, below=0.5cm of g9] (l9) {quick.cjs};
+
+  \foreach \i in {1,...,9} {
+    \draw[arrowgreen, line width=0.5pt] (g\i) -- (l\i);
+  }
+\end{tikzpicture}
+\caption{CLI command routing --- group-based dispatch from \texttt{sci-tools.cjs} to 9 lib modules (DP1-A, DP2-A).}
+\label{fig:cli-routing}
+\end{figure}
+
+% --- Diagram 4: Atomic Write Flow ---
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.8cm]
+  \node[process, minimum width=2.5cm] (data) {Prepare data};
+  \node[process, minimum width=2.5cm, right=of data] (tmp) {Write to\\temp file};
+  \node[process, minimum width=2.5cm, right=of tmp] (rename) {Atomic\\rename};
+  \node[process, minimum width=2.5cm, right=of rename] (done) {Target file\\updated};
+
+  \draw[arrowstyle] (data) -- (tmp);
+  \draw[arrowstyle] (tmp) -- (rename);
+  \draw[arrowgreen] (rename) -- (done);
+
+  % Error path
+  \node[rectangle, rounded corners=3pt, draw=scired, fill=sciredbg,
+        minimum width=2cm, minimum height=0.7cm,
+        font=\footnotesize, text=scired, below=1cm of tmp] (err) {Crash / Error};
+  \draw[arrowred] (tmp) -- node[right, font=\tiny, text=scired]{failure} (err);
+
+  \node[font=\tiny\itshape, text=scigray, below=0.2cm of err]
+    {Original file untouched --- no corruption};
+\end{tikzpicture}
+\caption{Atomic write flow --- write-to-temp-then-rename prevents JSON corruption (DP3-A). Process ID in temp filename prevents collisions.}
+\label{fig:atomic-write}
+\end{figure}
+
+\textbf{Key decisions:} Group-based dispatch (DP1-A). 9 lib modules (DP2-A). Atomic temp-then-rename (DP3-A). JSON default + \texttt{--raw} output (DP4-B).
+
+\newpage
+
+% ============================================================
+% SECTION 3: EXPERIMENT STATE MACHINE
+% ============================================================
+\section{Experiment State Machine}
+
+The state machine is the core domain logic governing the experiment lifecycle. SciAi supports two experiment types: \textbf{standard} (7 states, full lifecycle) and \textbf{quick} (4 states, shortened). The reduced transition map (DP1-B) removes low-value transitions while preserving failure recovery paths.
+
+% --- Diagram 5: Standard Experiment State Machine (7 states) ---
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=2cm and 2.8cm]
+  % States
+  \node[state=scigray] (created) {created};
+  \node[state=sciblue, right=of created] (designed) {designed};
+  \node[state=sciblue, right=of designed] (running) {running};
+  \node[state=sciblue, below=2cm of running] (analyzed) {analyzed};
+  \node[state=sciblue, left=of analyzed] (interpreting) {interpreting};
+  \node[state=scigreen, left=of interpreting] (complete) {complete};
+  \node[state=scired, below=2cm of designed] (failed) {failed};
+
+  % Normal flow
+  \draw[arrowstyle, line width=1.2pt] (created) -- (designed);
+  \draw[arrowblue, line width=1.2pt] (designed) -- (running);
+  \draw[arrowblue, line width=1.2pt] (running) -- (analyzed);
+  \draw[arrowblue, line width=1.2pt] (analyzed) -- (interpreting);
+  \draw[arrowgreen, line width=1.2pt] (interpreting) -- (complete);
+
+  % Failure paths
+  \draw[arrowred, line width=0.9pt] (designed) -- node[left, font=\tiny, text=scired]{fail} (failed);
+  \draw[arrowred, line width=0.9pt] (running) -- node[right, font=\tiny, text=scired, pos=0.3]{fail} (failed);
+  \draw[arrowred, line width=0.9pt] (analyzed) -- node[above, font=\tiny, text=scired]{fail} (failed);
+  \draw[arrowred, line width=0.9pt] (interpreting.south) -- ++(0,-0.5) -| node[near start, below, font=\tiny, text=scired]{fail} (failed.south);
+
+  % Recovery paths
+  \draw[-{Stealth[length=6pt]}, line width=1pt, color=sciorange, densely dotted]
+    (failed) -- node[above, font=\tiny, text=sciorange]{replan} (designed);
+  \draw[-{Stealth[length=6pt]}, line width=1pt, color=sciorange, densely dotted]
+    (failed.east) -- ++(0.5,0) |- node[near end, above, font=\tiny, text=sciorange]{retry} (running.south east);
+
+  % Re-run loop
+  \draw[-{Stealth[length=6pt]}, line width=1pt, color=scipurple, densely dash dot]
+    (analyzed.north) -- ++(0,0.5) -| node[near start, above, font=\tiny, text=scipurple]{re-run} (running.north);
+
+  % Legend
+  \node[font=\tiny, text=scigray, below=3cm of complete, anchor=west, text width=10cm] {
+    \textcolor{sciblue}{\rule{0.8cm}{1.5pt}} Normal flow \quad
+    \textcolor{scired}{- - -} Failure path \quad
+    \textcolor{sciorange}{$\cdots\cdots$} Recovery \quad
+    \textcolor{scipurple}{-$\cdot$-$\cdot$-} Re-run loop
+  };
+\end{tikzpicture}
+\caption{Standard experiment state machine --- 7 states with the reduced transition map (DP1-B). Green = terminal, red = failed, blue = active states. Recovery paths: replan (failed $\to$ designed) and retry (failed $\to$ running).}
+\label{fig:state-machine-standard}
+\end{figure}
+
+% --- Diagram 6: Quick Experiment Lifecycle (4 states) ---
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=2.5cm]
+  \node[state=scigray] (qcreated) {created};
+  \node[state=sciblue, right=of qcreated] (qrunning) {running};
+  \node[state=sciblue, right=of qrunning] (qanalyzed) {analyzed};
+  \node[state=scigreen, right=of qanalyzed] (qcomplete) {complete};
+
+  \draw[arrowstyle, line width=1.2pt] (qcreated) -- (qrunning);
+  \draw[arrowblue, line width=1.2pt] (qrunning) -- (qanalyzed);
+  \draw[arrowgreen, line width=1.2pt] (qanalyzed) -- (qcomplete);
+
+  \node[font=\tiny\itshape, text=scigray, below=0.5cm of qrunning, text width=6cm, align=center]
+    {No designed or interpreting states.\\Skips plan design and plan checking.};
+\end{tikzpicture}
+\caption{Quick experiment lifecycle --- 4 states for simple experiments (DP2-C). Created directly to running without a design step.}
+\label{fig:state-machine-quick}
+\end{figure}
+
+% --- Diagram 7: Versioning Trigger Map ---
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.8cm]
+  % Header
+  \node[font=\small\bfseries, text=sciblue] (hdr) {Versioning Triggers};
+
+  % Version increments
+  \node[rectangle, rounded corners=3pt, draw=scipurple, fill=scipurplebg,
+        minimum width=8cm, minimum height=0.8cm, font=\footnotesize,
+        below=0.6cm of hdr] (ver1)
+    {\textbf{Re-run} (analyzed $\to$ running): \texttt{version\_counter++}, full snapshot to \texttt{history/}};
+
+  \node[rectangle, rounded corners=3pt, draw=scipurple, fill=scipurplebg,
+        minimum width=8cm, minimum height=0.8cm, font=\footnotesize,
+        below=0.3cm of ver1] (ver2)
+    {\textbf{Replan} (failed $\to$ designed): \texttt{version\_counter++}, snapshot + FAILURE.md};
+
+  % No version increment
+  \node[rectangle, rounded corners=3pt, draw=scigray, fill=scigraybg,
+        minimum width=8cm, minimum height=0.8cm, font=\footnotesize,
+        below=0.6cm of ver2] (nover)
+    {\textbf{Retry} (failed $\to$ running): \texttt{attempt\_counter++} only, no version change};
+
+  \node[font=\tiny\itshape, text=scigray, below=0.4cm of nover, text width=8cm, align=center]
+    {\texttt{version\_counter}: plan iterations (DP6-A). \texttt{attempt\_counter}: execution retries (DP5-B).};
+\end{tikzpicture}
+\caption{Versioning trigger map --- which transitions increment \texttt{version\_counter} vs.\ \texttt{attempt\_counter} (DP3-A, DP4-A, DP5-B).}
+\label{fig:versioning}
+\end{figure}
+
+\textbf{Key decisions:} Reduced transition map removing created$\to$failed (DP1-B). Quick experiment type (DP2-C). Re-run creates new version (DP3-A). Replan with full snapshot including FAILURE.md (DP4-A). Retry with attempt counter (DP5-B).
+
+\newpage
+
+% ============================================================
+% SECTION 4: AGENT ARCHITECTURE
+% ============================================================
+\section{Agent Architecture}
+
+SciAi uses 8 domain-agnostic agents operating within a strict three-layer architecture. Agents discover domain knowledge through four channels and interact with the filesystem exclusively through the CLI tool.
+
+% --- Diagram 8: Layer Architecture ---
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.3cm]
+  % Layers
+  \node[layer=scigray, minimum height=0.8cm] (user) {\textsf{User}};
+  \node[layer=scipurple, below=of user] (skills)
+    {\textsf{Skills} --- slash commands (/sci:run, /sci:plan, /sci:research, \ldots)};
+  \node[layer=sciblue, below=of skills]  (workflows)
+    {\textsf{Workflows} --- orchestrators (run-experiment.md, design-experiment.md, \ldots)};
+  \node[layer=sciorange, below=of workflows] (agents)
+    {\textsf{Agents} --- subagents (sci-executor, sci-planner, sci-researcher, \ldots)};
+  \node[layer=scigreen, below=of agents] (cli)
+    {\textsf{CLI} --- sci-tools.cjs (journal, state, experiment, doctor, \ldots)};
+  \node[layer=scigray, below=of cli] (fs)
+    {\textsf{Filesystem} --- .research/ (journal.json, state.json, entity files, toolkits)};
+
+  % Arrows (strict downward flow)
+  \draw[arrowstyle, line width=1.5pt] (user) -- node[right, font=\tiny, text=scigray]{invokes} (skills);
+  \draw[arrowstyle, line width=1.5pt] (skills) -- node[right, font=\tiny, text=scigray]{triggers} (workflows);
+  \draw[arrowstyle, line width=1.5pt] (workflows) -- node[right, font=\tiny, text=scigray]{spawns via Agent tool} (agents);
+  \draw[arrowstyle, line width=1.5pt] (agents) -- node[right, font=\tiny, text=scigray]{calls via Bash} (cli);
+  \draw[arrowstyle, line width=1.5pt] (cli) -- node[right, font=\tiny, text=scigray]{reads/writes} (fs);
+
+  % Annotation
+  \node[font=\tiny\itshape, text=scired, right=0.3cm of agents, anchor=west]
+    {Agents never spawn agents (DP6-A)};
+\end{tikzpicture}
+\caption{Strict layer architecture --- User $\to$ Skill $\to$ Workflow $\to$ Agent $\to$ CLI $\to$ Filesystem. Each layer communicates only with its adjacent layers (DP3-A).}
+\label{fig:layer-arch}
+\end{figure}
+
+% --- Diagram 9: Agent Permission Matrix ---
+\begin{figure}[H]
+\centering
+\small
+\begin{tabular}{l@{\hspace{8pt}}c@{\hspace{6pt}}c@{\hspace{6pt}}c@{\hspace{6pt}}c@{\hspace{6pt}}c@{\hspace{6pt}}c@{\hspace{6pt}}c@{\hspace{6pt}}c}
+\toprule
+\textbf{Agent} & \textbf{Read} & \textbf{Write} & \textbf{Edit} & \textbf{Bash} & \textbf{Grep} & \textbf{Glob} & \textbf{Web} & \textbf{Fetch} \\
+ & & & & & & & \textbf{Search} & \\
+\midrule
+sci-researcher          & $\checkmark$ & $\checkmark$ & & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+sci-executor            & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & & \\
+sci-planner             & $\checkmark$ & $\checkmark$ & & $\checkmark$ & $\checkmark$ & $\checkmark$ & & \\
+sci-debugger            & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & & \\
+sci-plan-checker        & $\checkmark$ & $\checkmark$ & & $\checkmark$ & $\checkmark$ & $\checkmark$ & & \\
+sci-codebase-mapper     & $\checkmark$ & $\checkmark$ & & $\checkmark$ & $\checkmark$ & $\checkmark$ & & \\
+sci-project-researcher  & $\checkmark$ & $\checkmark$ & & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+sci-research-synthesizer& $\checkmark$ & $\checkmark$ & & $\checkmark$ & $\checkmark$ & $\checkmark$ & & \\
+\bottomrule
+\end{tabular}
+\caption{Agent permission matrix --- GSD-matched permissions (DP4-C). All agents get Read, Write, Bash, Grep, Glob. Edit added for executor and debugger. WebSearch/WebFetch for researchers only.}
+\label{fig:agent-perms}
+\end{figure}
+
+% --- Diagram 10: Four-Channel Domain Knowledge Discovery ---
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.5cm and 2cm]
+  % Agent
+  \node[rectangle, rounded corners=6pt, draw=sciorange, fill=sciorangebg,
+        minimum width=3cm, minimum height=1.2cm,
+        font=\small\bfseries, text=sciorange] (agent) {Agent};
+
+  % Channels
+  \node[rectangle, rounded corners=3pt, draw=sciblue, fill=scibluelt,
+        minimum width=2.8cm, minimum height=0.8cm,
+        font=\footnotesize, text=sciblue, above left=1.5cm and 0.5cm of agent] (claude)
+    {\textbf{CLAUDE.md}\\[-1pt]\tiny Project conventions};
+
+  \node[rectangle, rounded corners=3pt, draw=scigreen, fill=scigreenbg,
+        minimum width=2.8cm, minimum height=0.8cm,
+        font=\footnotesize, text=scigreen, above right=1.5cm and 0.5cm of agent] (toolkit)
+    {\textbf{Toolkits}\\[-1pt]\tiny MANIFEST.json registry};
+
+  \node[rectangle, rounded corners=3pt, draw=scipurple, fill=scipurplebg,
+        minimum width=2.8cm, minimum height=0.8cm,
+        font=\footnotesize, text=scipurple, below left=1.5cm and 0.5cm of agent] (research)
+    {\textbf{Research Files}\\[-1pt]\tiny SUMMARY.md, LOG};
+
+  \node[rectangle, rounded corners=3pt, draw=scigray, fill=scigraybg,
+        minimum width=2.8cm, minimum height=0.8cm,
+        font=\footnotesize, text=scigray, below right=1.5cm and 0.5cm of agent] (codebase)
+    {\textbf{Codebase Context}\\[-1pt]\tiny architecture.md, stack.md};
+
+  % Arrows
+  \draw[arrowblue, line width=1pt] (claude) -- (agent);
+  \draw[arrowgreen, line width=1pt] (toolkit) -- (agent);
+  \draw[-{Stealth[length=6pt]}, line width=1pt, color=scipurple] (research) -- (agent);
+  \draw[arrowstyle, line width=1pt] (codebase) -- (agent);
+
+  % Labels
+  \node[font=\tiny\bfseries, text=sciblue, above=0.01cm of claude]{Channel 1};
+  \node[font=\tiny\bfseries, text=scigreen, above=0.01cm of toolkit]{Channel 2};
+  \node[font=\tiny\bfseries, text=scipurple, below=0.01cm of research]{Channel 3};
+  \node[font=\tiny\bfseries, text=scigray, below=0.01cm of codebase]{Channel 4};
+\end{tikzpicture}
+\caption{Four-channel domain knowledge discovery --- agents are domain-agnostic and receive all domain knowledge through these channels (DP1-C).}
+\label{fig:four-channel}
+\end{figure}
+
+\textbf{Key decisions:} Strict three-layer separation (DP3-A). GSD-matched permissions (DP4-C). Workflow-mediated spawning (DP6-A). Four-channel discovery (DP1-C).
+
+\newpage
+
+% ============================================================
+% SECTION 5: WORKFLOW PATTERNS
+% ============================================================
+\section{Workflow Orchestration Patterns}
+
+Workflows are the user-facing orchestrators that coordinate agents, CLI, and state transitions. They are classified into two tiers by complexity: thin workflows (direct CLI calls) and orchestration workflows (agent coordination with state machine transitions).
+
+% --- Diagram 11: Tier Classification ---
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.5cm]
+  % Tier 1
+  \node[tierbox=sciblue, minimum height=4.5cm] (t1) at (0,0) {
+    \textbf{\textcolor{sciblue}{Tier 1 --- Thin Workflows}}\\[4pt]
+    \textbullet\ show-status\\
+    \textbullet\ show-help\\
+    \textbullet\ pause-session\\
+    \textbullet\ switch-experiment\\
+    \textbullet\ compare-experiments\\
+    \textbullet\ form-hypothesis\\
+    \textbullet\ close-experiment\\[4pt]
+    \footnotesize\textit{CLI calls + output formatting.}\\
+    \footnotesize\textit{No agent spawning.}
+  };
+
+  % Tier 2
+  \node[tierbox=sciorange, minimum height=4.5cm, right=1.5cm of t1] (t2) {
+    \textbf{\textcolor{sciorange}{Tier 2 --- Orchestration Workflows}}\\[4pt]
+    \textbullet\ init-project\\
+    \textbullet\ design-experiment\\
+    \textbullet\ run-experiment\\
+    \textbullet\ analyze-results\\
+    \textbullet\ interpret-results\\
+    \textbullet\ research-question\\
+    \textbullet\ generate-writeup\\[4pt]
+    \footnotesize\textit{Agent coordination, state}\\
+    \footnotesize\textit{transitions, revision loops.}
+  };
+\end{tikzpicture}
+\caption{Workflow tier classification --- thin workflows handle simple state reads and updates; orchestration workflows coordinate agents and manage complex state transitions (DP1-B).}
+\label{fig:tiers}
+\end{figure}
+
+% --- Diagram 12: Orchestration Workflow Template ---
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.2cm]
+  \node[process, minimum width=3cm, fill=scibluelt, draw=sciblue, text=sciblue] (load) {Load context};
+  \node[process, minimum width=3cm, below=of load] (pre) {Pre-checks};
+  \node[process, minimum width=3cm, fill=sciorangebg, draw=sciorange, text=sciorange, below=of pre] (spawn) {Spawn agent(s)};
+  \node[process, minimum width=3cm, below=of spawn] (proc) {Process result};
+  \node[process, minimum width=3cm, fill=scigreenbg, draw=scigreen, text=scigreen, below=of proc] (update) {Update state via CLI};
+  \node[process, minimum width=3cm, below=of update] (next) {Present next actions\\+ /clear guidance};
+
+  \draw[arrowstyle] (load) -- (pre);
+  \draw[arrowstyle] (pre) -- (spawn);
+  \draw[arrowstyle] (spawn) -- (proc);
+  \draw[arrowstyle] (proc) -- (update);
+  \draw[arrowstyle] (update) -- (next);
+
+  % Annotations
+  \node[font=\tiny\itshape, text=sciblue, right=0.5cm of load]{state.json, journal.json, experiment record};
+  \node[font=\tiny\itshape, text=scigray, right=0.5cm of pre]{state validation, dependency check};
+  \node[font=\tiny\itshape, text=sciorange, right=0.5cm of spawn]{via Agent tool, fresh context window};
+  \node[font=\tiny\itshape, text=scigray, right=0.5cm of proc]{parse output, handle errors};
+  \node[font=\tiny\itshape, text=scigreen, right=0.5cm of update]{status transitions, journal updates};
+\end{tikzpicture}
+\caption{Tier 2 orchestration workflow template --- the standard pattern for workflows that coordinate agents and manage state transitions.}
+\label{fig:workflow-template}
+\end{figure}
+
+\newpage
+
+% --- Diagram 13: Full Experiment Lifecycle Flow ---
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.2cm and 2cm,
+  cmd/.style={rectangle, rounded corners=4pt, draw=sciblue, fill=scibluelt,
+    minimum width=2.2cm, minimum height=0.7cm, font=\footnotesize\bfseries, text=sciblue},
+  opt/.style={rectangle, rounded corners=4pt, draw=scigray, fill=scigraybg, dashed,
+    minimum width=2.2cm, minimum height=0.7cm, font=\footnotesize, text=scigray}
+]
+  % Main flow
+  \node[cmd] (init) {/sci:init};
+  \node[cmd, right=of init] (exp) {/sci:experiment};
+  \node[opt, right=of exp] (discuss) {/sci:discuss};
+  \node[cmd, below=of discuss] (plan) {/sci:plan};
+  \node[cmd, left=of plan] (run) {/sci:run};
+  \node[cmd, left=of run] (analyze) {/sci:analyze};
+  \node[cmd, below=of analyze] (interpret) {/sci:interpret};
+  \node[cmd, right=of interpret] (close) {/sci:close};
+
+  % Flow arrows
+  \draw[arrowblue, line width=1pt] (init) -- (exp);
+  \draw[arrowstyle, dashed] (exp) -- node[above, font=\tiny, text=scigray]{optional} (discuss);
+  \draw[arrowstyle] (discuss) -- (plan);
+  \draw[arrowstyle] (exp.south) -- ++(0,-0.3) -| (plan.north);
+  \draw[arrowblue, line width=1pt] (plan) -- (run);
+  \draw[arrowblue, line width=1pt] (run) -- (analyze);
+  \draw[arrowblue, line width=1pt] (analyze) -- (interpret);
+  \draw[arrowgreen, line width=1pt] (interpret) -- (close);
+
+  % Failure recovery
+  \node[rectangle, rounded corners=3pt, draw=scired, fill=sciredbg,
+        font=\footnotesize, text=scired, minimum width=1.5cm,
+        below right=1.5cm and 0.5cm of run] (fail) {failure};
+
+  \draw[arrowred, line width=0.8pt] (run.south) -- ++(0,-0.5) -| (fail.north);
+
+  \draw[-{Stealth[length=5pt]}, line width=0.7pt, color=sciorange, densely dotted]
+    (fail.west) -| node[near start, below, font=\tiny, text=sciorange]{replan} (plan.south);
+  \draw[-{Stealth[length=5pt]}, line width=0.7pt, color=sciorange, densely dotted]
+    (fail.north west) -- ++(0,0.3) -| node[near end, right, font=\tiny, text=sciorange]{retry} (run.south east);
+
+  % Re-run loop
+  \draw[-{Stealth[length=5pt]}, line width=0.7pt, color=scipurple, densely dash dot]
+    (analyze.north) -- ++(0,0.4) -| node[near start, above, font=\tiny, text=scipurple]{re-run} (run.north);
+
+  % Legend
+  \node[font=\tiny, text=scigray, below=2.5cm of interpret, anchor=west, text width=10cm] {
+    \textcolor{sciblue}{\rule{0.6cm}{1.5pt}} Normal flow \quad
+    \textcolor{scigray}{- - -} Optional \quad
+    \textcolor{sciorange}{$\cdots\cdots$} Failure recovery \quad
+    \textcolor{scipurple}{-$\cdot$-$\cdot$-} Re-run
+  };
+\end{tikzpicture}
+\caption{Full experiment lifecycle flow --- end-to-end user journey from project init through experiment close, showing optional discussion, failure recovery (replan/retry), and re-run paths.}
+\label{fig:lifecycle-flow}
+\end{figure}
+
+\textbf{Key decisions:} Complexity-tiered workflows (DP1-B). Clear before heavy agents only (DP2-A). GSD-matched AskUserQuestion patterns (DP3-A). 1:1 skill-workflow with shared utility (DP5-C).
+
+\newpage
+
+% ============================================================
+% SECTION 6: SYSTEM OVERVIEW
+% ============================================================
+\section{System Overview}
+
+This section presents a single comprehensive diagram tying together all layers of the SciAi framework: the user at top, slash commands, workflow layer, agent layer, CLI tool, and filesystem.
+
+% --- Diagram 14: Full System Architecture ---
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.2cm and 0.6cm]
+
+  % === USER ===
+  \node[rectangle, rounded corners=8pt, draw=scigray, fill=white,
+        minimum width=3cm, minimum height=0.8cm,
+        font=\small\bfseries, text=scigray, line width=1.2pt] (user) {User};
+
+  % === SKILLS ===
+  \node[rectangle, rounded corners=4pt, draw=scipurple, fill=scipurplebg,
+        minimum width=12cm, minimum height=1.2cm,
+        font=\small, text=scipurple, below=1cm of user] (skills) {};
+  \node[font=\small\bfseries, text=scipurple, anchor=north] at (skills.north) {Slash Commands};
+  \node[font=\tiny, text=scipurple] at (skills.center) {
+    /sci:init \quad /sci:experiment \quad /sci:plan \quad /sci:run \quad
+    /sci:analyze \quad /sci:interpret \quad /sci:close \quad /sci:research \quad \ldots
+  };
+
+  \draw[arrowstyle, line width=1.2pt] (user) -- (skills);
+
+  % === WORKFLOWS ===
+  \node[rectangle, rounded corners=4pt, draw=sciblue, fill=scibluelt,
+        minimum width=12cm, minimum height=1.6cm,
+        below=0.8cm of skills] (wf) {};
+  \node[font=\small\bfseries, text=sciblue, anchor=north] at (wf.north) {Workflows};
+
+  % Tier labels inside
+  \node[rectangle, rounded corners=2pt, draw=sciblue!50, fill=white,
+        minimum width=4.5cm, minimum height=0.6cm,
+        font=\tiny, text=sciblue] at ($(wf.center)+(-2.8,0)$) (t1l)
+    {Tier 1: status, help, pause, switch};
+  \node[rectangle, rounded corners=2pt, draw=sciblue!80, fill=white,
+        minimum width=4.5cm, minimum height=0.6cm,
+        font=\tiny, text=sciblue] at ($(wf.center)+(2.8,0)$) (t2l)
+    {Tier 2: init, design, run, analyze};
+
+  \draw[arrowstyle, line width=1.2pt] (skills) -- (wf);
+
+  % === AGENTS ===
+  \node[rectangle, rounded corners=4pt, draw=sciorange, fill=sciorangebg,
+        minimum width=12cm, minimum height=1.6cm,
+        below=0.8cm of wf] (ag) {};
+  \node[font=\small\bfseries, text=sciorange, anchor=north] at (ag.north) {Agents (8 domain-agnostic)};
+
+  % Agent nodes inside
+  \node[rectangle, rounded corners=2pt, draw=sciorange!70, fill=white,
+        font=\tiny, text=sciorange, inner sep=2pt] at ($(ag.center)+(-4.5,0)$)
+    {researcher};
+  \node[rectangle, rounded corners=2pt, draw=sciorange!70, fill=white,
+        font=\tiny, text=sciorange, inner sep=2pt] at ($(ag.center)+(-2.7,0)$)
+    {executor};
+  \node[rectangle, rounded corners=2pt, draw=sciorange!70, fill=white,
+        font=\tiny, text=sciorange, inner sep=2pt] at ($(ag.center)+(-1.1,0)$)
+    {planner};
+  \node[rectangle, rounded corners=2pt, draw=sciorange!70, fill=white,
+        font=\tiny, text=sciorange, inner sep=2pt] at ($(ag.center)+(0.4,0)$)
+    {debugger};
+  \node[rectangle, rounded corners=2pt, draw=sciorange!70, fill=white,
+        font=\tiny, text=sciorange, inner sep=2pt] at ($(ag.center)+(2.0,0)$)
+    {checker};
+  \node[rectangle, rounded corners=2pt, draw=sciorange!70, fill=white,
+        font=\tiny, text=sciorange, inner sep=2pt] at ($(ag.center)+(3.4,0)$)
+    {mapper};
+  \node[rectangle, rounded corners=2pt, draw=sciorange!70, fill=white,
+        font=\tiny, text=sciorange, inner sep=2pt] at ($(ag.center)+(4.8,0)$)
+    {synth};
+
+  \draw[arrowstyle, line width=1.2pt] (wf) -- node[right, font=\tiny, text=scigray]{Agent tool} (ag);
+
+  % === CLI ===
+  \node[rectangle, rounded corners=4pt, draw=scigreen, fill=scigreenbg,
+        minimum width=12cm, minimum height=1.2cm,
+        below=0.8cm of ag] (cli) {};
+  \node[font=\small\bfseries, text=scigreen, anchor=north] at (cli.north) {CLI --- sci-tools.cjs};
+  \node[font=\tiny, text=scigreen] at (cli.center) {
+    journal \quad state \quad experiment \quad config \quad toolkit \quad
+    doctor \quad render \quad research \quad quick
+  };
+
+  \draw[arrowstyle, line width=1.2pt] (ag) -- node[right, font=\tiny, text=scigray]{Bash calls} (cli);
+
+  % === FILESYSTEM ===
+  \node[rectangle, rounded corners=4pt, draw=scigray, fill=scigraybg,
+        minimum width=12cm, minimum height=2cm,
+        below=0.8cm of cli] (fs) {};
+  \node[font=\small\bfseries, text=scigray, anchor=north] at (fs.north) {.research/ Directory};
+
+  % File nodes
+  \node[rectangle, rounded corners=2pt, draw=scigray!50, fill=white,
+        font=\tiny, text=scigray, inner sep=2pt, text width=2cm, align=center]
+    at ($(fs.center)+(-4.2,0)$)
+    {journal.json\\state.json\\config.json};
+  \node[rectangle, rounded corners=2pt, draw=scigray!50, fill=white,
+        font=\tiny, text=scigray, inner sep=2pt, text width=2cm, align=center]
+    at ($(fs.center)+(-1.4,0)$)
+    {experiments/\\E001.md\\PLAN.md};
+  \node[rectangle, rounded corners=2pt, draw=scigray!50, fill=white,
+        font=\tiny, text=scigray, inner sep=2pt, text width=2cm, align=center]
+    at ($(fs.center)+(1.4,0)$)
+    {questions/\\hypotheses/\\findings/};
+  \node[rectangle, rounded corners=2pt, draw=scigray!50, fill=white,
+        font=\tiny, text=scigray, inner sep=2pt, text width=2cm, align=center]
+    at ($(fs.center)+(4.2,0)$)
+    {toolkits/\\project-research/\\codebase/};
+
+  \draw[arrowstyle, line width=1.2pt] (cli) -- node[right, font=\tiny, text=scigray]{atomic writes} (fs);
+
+  % === KNOWLEDGE CHANNELS (side) ===
+  \node[rectangle, rounded corners=3pt, draw=scipurple, fill=scipurplebg,
+        minimum width=2cm, minimum height=0.6cm,
+        font=\tiny\bfseries, text=scipurple,
+        right=0.8cm of ag] (kc) {4-Channel\\Discovery};
+
+  \draw[-{Stealth[length=4pt]}, line width=0.6pt, color=scipurple, dotted]
+    (fs.east) -- ++(1.5,0) |- (kc.south);
+  \draw[-{Stealth[length=4pt]}, line width=0.6pt, color=scipurple, dotted]
+    (kc.west) -- (ag.east);
+
+\end{tikzpicture}
+\caption{Full SciAi system architecture --- all layers from user interaction through filesystem storage. Data flows downward through the layer stack; domain knowledge flows from the filesystem through the four-channel discovery mechanism into agents.}
+\label{fig:system-overview}
+\end{figure}
+
+\vspace{1cm}
+
+\noindent This document derives from the 5 locked design documents produced during Phase 1 (Design Review):
+\begin{enumerate}[noitemsep]
+  \item \textbf{JSON Schemas} (01) --- Data model, entity relationships, dual-source architecture
+  \item \textbf{CLI Structure} (02) --- Command routing, lib modules, atomic writes, output format
+  \item \textbf{Experiment State Machine} (03) --- State transitions, versioning, dependency validation
+  \item \textbf{Agent Architecture} (04) --- Layer boundaries, permissions, knowledge discovery, spawning
+  \item \textbf{Workflow Patterns} (05) --- Tier classification, context clearing, discussion optionality
+\end{enumerate}
+
+\noindent Each diagram references specific decision points (e.g., DP1-A, DP2-C) from the corresponding design document. All decisions are locked and serve as the foundation for implementation in subsequent phases.
+
+\end{document}
