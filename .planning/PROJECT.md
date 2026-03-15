@@ -58,12 +58,12 @@ Claude becomes a persistent, hypothesis-driven research partner — the full exp
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| JSON as source of truth (not markdown) | Programmatically robust, no table parsing fragility, concurrent-write safe with atomic writes | — Pending (design review) |
-| Domain-agnostic agents + toolkit plugins | Agents stay generic; domain knowledge from toolkits, CLAUDE.md, research files | — Pending (design review) |
-| Closely adapt GSD patterns | GSD patterns are proven; minimize risk by adapting rather than redesigning | — Pending (design review) |
+| JSON as source of truth (not markdown) | Programmatically robust, no table parsing fragility, concurrent-write safe with atomic writes | ✓ Confirmed — dual source with doctor validation (01-01 DP1-A, DP6-A) |
+| Domain-agnostic agents + toolkit plugins | Agents stay generic; domain knowledge from toolkits, CLAUDE.md, research files | ✓ Confirmed — four-channel discovery + MANIFEST.json registry (01-04 DP1-C, DP2-A) |
+| Closely adapt GSD patterns | GSD patterns are proven; minimize risk by adapting rather than redesigning | ✓ Confirmed with selective adaptations — all 5 design docs include GSD comparison sections identifying direct transfers vs. research-domain divergences |
 | Build in current directory | Simpler development setup, dedicated repo | ✓ Good |
 | Design doc before implementation | Stress-test all major decisions before committing to code | ✓ Good |
 | Per-subsystem implementation phases | ~5-7 phases after design review, one per major subsystem | — Pending |
 
 ---
-*Last updated: 2026-03-14 after initialization*
+*Last updated: 2026-03-15 after design review phase completion*
