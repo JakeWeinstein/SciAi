@@ -101,7 +101,7 @@ Extend sciaiplan.md's three channels with a fourth:
   - Adds complexity without clear benefit over agents reading codebase files on demand (which they already can via Read/Grep/Glob tools)
   - GSD agents access the codebase directly via tools rather than through pre-computed summaries
 
-**Decision: [TBD]**
+**Decision: [C]**
 
 ---
 
@@ -198,7 +198,7 @@ Toolkits registered in `config.json` (not a separate MANIFEST.json):
   - No `provides` metadata -- same limitation as Alternative B
   - Convention-based path resolution is fragile if toolkit directories are renamed
 
-**Decision: [TBD]**
+**Decision: [A]**
 
 ---
 
@@ -299,7 +299,7 @@ Skill → Workflow → Agent → CLI
   - GSD does not do workflow chaining -- each execution is a discrete user-triggered action
   - Context clearing between chained workflows is ambiguous (clear between or keep context?)
 
-**Decision: [TBD]**
+**Decision: [A]**
 
 ---
 
@@ -407,7 +407,7 @@ Match GSD's pattern: give all agents Write access (and Bash, Read, Grep, Glob as
   - SciAi's researcher write-scope restriction (`only .research/project-research/`) is harder to enforce when Write is unrestricted
   - If an agent misbehaves, the blast radius is larger with more tools available
 
-**Decision: [TBD]**
+**Decision: [C]**
 
 ---
 
@@ -491,7 +491,7 @@ This check scans git history for commits by researcher agent (identifiable by co
   - Doctor is a health check tool, not a security enforcement tool -- mixing concerns
   - May give false security -- "doctor will catch it" reduces attention to instruction quality
 
-**Decision: [TBD]**
+**Decision: [A]**
 
 ---
 
@@ -577,7 +577,7 @@ Workflows handle primary orchestration. The planner agent (only) gets the Agent 
   - If another agent pair develops tight coupling later, the pattern must be extended
   - Still deviates from GSD's clean separation
 
-**Decision: [TBD]**
+**Decision: [A]**
 
 ---
 
