@@ -108,5 +108,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-15
-Stopped at: Completed 01-05-PLAN.md (Phase 1 Design Review complete)
-Resume file: .planning/phases/01-design-review/01-05-SUMMARY.md
+Stopped at: Completed quick task 1 (LaTeX architecture reference document)
+Resume file: .planning/quick/1-create-latex-document-with-flowcharts-ma/1-SUMMARY.md
