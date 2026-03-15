@@ -31,7 +31,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. CLI tool structure document specifies command routing, lib module boundaries, atomic write implementation, and output format conventions
   4. Workflow patterns document defines orchestration flow, context clearing points, AskUserQuestion usage, agent spawning rules, and skill-workflow mapping
   5. Experiment state machine document contains a complete transition table, re-run/replan semantics, versioning triggers, dependency graph validation rules, and resolution of the created-to-running shortcut question
-**Plans:** 3/5 plans executed
+**Plans:** 4/5 plans executed
 
 Plans:
 - [ ] 01-01-PLAN.md — JSON Schemas design document (DSGN-01)
@@ -132,7 +132,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Design Review | 3/5 | In Progress|  |
+| 1. Design Review | 4/5 | In Progress|  |
 | 2. CLI Tool and Templates | 0/? | Not started | - |
 | 3. Foundation Agents, Workflows, and Skills | 0/? | Not started | - |
 | 4. Experiment Lifecycle Core | 0/? | Not started | - |

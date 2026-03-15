@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 01-03-PLAN.md
-last_updated: "2026-03-15T20:27:36.773Z"
-last_activity: 2026-03-15 -- Completed 01-03 Experiment State Machine design document
+stopped_at: Completed 01-04-PLAN.md
+last_updated: "2026-03-15T20:48:30Z"
+last_activity: 2026-03-15 -- Completed 01-04 Agent Architecture design document
 progress:
   total_phases: 6
   completed_phases: 0
   total_plans: 5
-  completed_plans: 3
-  percent: 60
+  completed_plans: 4
+  percent: 80
 ---
 
 # Project State
@@ -26,24 +26,24 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 ## Current Position
 
 Phase: 1 of 6 (Design Review)
-Plan: 3 of 5 in current phase (01-03 complete)
+Plan: 4 of 5 in current phase (01-04 complete)
 Status: Executing phase 1
-Last activity: 2026-03-15 -- Completed 01-03 Experiment State Machine design document
+Last activity: 2026-03-15 -- Completed 01-04 Agent Architecture design document
 
-Progress: [██████░░░░] 60%
+Progress: [████████░░] 80%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 3
-- Average duration: ~10 min
-- Total execution time: 0.52 hours
+- Total plans completed: 4
+- Average duration: ~9 min
+- Total execution time: 0.60 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 1. Design Review | 3/5 | ~31 min | ~10 min |
+| 1. Design Review | 4/5 | ~36 min | ~9 min |
 
 **Recent Trend:**
 - Last 5 plans: -
@@ -59,7 +59,7 @@ Decisions are logged in PROJECT.md Key Decisions table.
 Recent decisions affecting current work:
 
 - JSON as source of truth with on-demand markdown views -- confirmed (01-01 DP1-A)
-- Domain-agnostic agents + toolkit plugins -- pending design review confirmation
+- Domain-agnostic agents + toolkit plugins -- confirmed via 01-04 DP1-C and DP2-A
 - Closely adapt GSD patterns (data shapes) -- confirmed with selective adaptations (01-01 all DPs)
 - Design doc before implementation -- confirmed
 - Journal structure: four parallel arrays by entity type (01-01 DP2-A)
@@ -83,6 +83,12 @@ Recent decisions affecting current work:
 - Dependency validation: creation-time + runtime + doctor, defense in depth (01-03 DP7-A)
 - Cycle detection: DFS with path tracking, reports exact cycle path (01-03 DP8-B)
 - Terminal state: complete is final, revisit via new linked experiment (01-03 DP9-A)
+- Domain knowledge discovery: four-channel -- CLAUDE.md + toolkits + research + codebase context (01-04 DP1-C)
+- Toolkit discovery: MANIFEST.json registry with active_toolkits and provides metadata (01-04 DP2-A)
+- Interaction pattern: strict three-layer separation, Skill -> Workflow -> Agent -> CLI (01-04 DP3-A)
+- Agent permissions: GSD-matched, all agents get Write, Edit/WebSearch added selectively (01-04 DP4-C)
+- Write scope: instruction-based restriction for researcher, no tooling enforcement (01-04 DP5-A)
+- Agent spawning: workflow-mediated via Agent tool, no agent-to-agent spawning (01-04 DP6-A)
 
 ### Pending Todos
 
@@ -95,5 +101,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-15
-Stopped at: Completed 01-03-PLAN.md
-Resume file: .planning/phases/01-design-review/01-03-SUMMARY.md
+Stopped at: Completed 01-04-PLAN.md
+Resume file: .planning/phases/01-design-review/01-04-SUMMARY.md
