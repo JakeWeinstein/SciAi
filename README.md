@@ -2,6 +2,8 @@
 
 Custom [Claude Code](https://claude.ai/code) skills for scientific computing workflows. These skills provide multi-agent orchestration for plan creation, review, splitting, and code verification.
 
+> See the [Skills](#skills) table below for available commands.
+
 ## Skills
 
 | Skill | Command | Description |
