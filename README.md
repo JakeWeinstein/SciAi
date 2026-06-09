@@ -17,7 +17,7 @@ Custom [Claude Code](https://claude.ai/code) skills for scientific computing wor
 
 ## Verification Levels
 
-All review/verify skills support three thoroughness levels:
+All review/verify skills support three thoroughness levels, letting you trade speed for depth:
 
 - **Level 1** -- Sonnet only (fast, ~2 min)
 - **Level 2** -- Sonnet + Opus in parallel (~5 min)
