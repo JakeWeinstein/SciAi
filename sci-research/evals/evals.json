@@ -1,0 +1,69 @@
+{
+  "skill_name": "sci-research",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Research finite element methods for solving PDEs",
+      "expected_output": "Structured research summary covering FEM theory, popular libraries (FEniCS, deal.II, etc.), academic foundations, and codebase relevance. Should produce .research/fem-pde-solvers/ with agent files and SUMMARY.md",
+      "files": [],
+      "expectations": [
+        "A .research/ directory with a query-specific subfolder was created",
+        "At least 3 separate agent output markdown files exist (not a single monolith)",
+        "A SUMMARY.md file was produced",
+        "Findings include source URLs, paper citations, or file paths (not unsourced claims)",
+        "Findings include confidence assessments (high/medium/low)",
+        "SUMMARY.md contains a concise executive summary section",
+        "SUMMARY.md identifies contradictions, gaps, or open questions",
+        "SUMMARY.md includes actionable recommendations or next steps"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Do a literature search on graph neural networks for drug discovery",
+      "expected_output": "Literature-heavy summary with paper citations, key GNN architectures (SchNet, DimeNet, etc.), benchmark datasets (MoleculeNet), and practical implementation options. Should produce .research/gnn-drug-discovery/ with strong literature-researcher output",
+      "files": [],
+      "expectations": [
+        "A .research/ directory with a query-specific subfolder was created",
+        "At least 3 separate agent output markdown files exist (not a single monolith)",
+        "A SUMMARY.md file was produced",
+        "Findings include source URLs, paper citations, or file paths (not unsourced claims)",
+        "Findings include confidence assessments (high/medium/low)",
+        "SUMMARY.md contains a concise executive summary section",
+        "SUMMARY.md identifies contradictions, gaps, or open questions",
+        "SUMMARY.md includes actionable recommendations or next steps"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Search online for methods to speed up matrix factorization in Python",
+      "expected_output": "Practical implementation-focused summary covering NumPy/SciPy optimizations, sparse methods, GPU acceleration (CuPy, JAX), and algorithmic approaches (randomized SVD, NMF). Web agents should dominate with code examples and benchmarks",
+      "files": [],
+      "expectations": [
+        "A .research/ directory with a query-specific subfolder was created",
+        "At least 3 separate agent output markdown files exist (not a single monolith)",
+        "A SUMMARY.md file was produced",
+        "Findings include source URLs, paper citations, or file paths (not unsourced claims)",
+        "Findings include confidence assessments (high/medium/low)",
+        "SUMMARY.md contains a concise executive summary section",
+        "SUMMARY.md identifies contradictions, gaps, or open questions",
+        "SUMMARY.md includes actionable recommendations or next steps"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Explore the literature on best practices for PDE constrained optimization",
+      "expected_output": "Academically rigorous summary covering adjoint methods, reduced-space vs full-space approaches, key papers (Hinze, Borzi & Schulz), software frameworks (dolfin-adjoint, Firedrake), and practical convergence considerations. Literature agent should provide strong academic coverage",
+      "files": [],
+      "expectations": [
+        "A .research/ directory with a query-specific subfolder was created",
+        "At least 3 separate agent output markdown files exist (not a single monolith)",
+        "A SUMMARY.md file was produced",
+        "Findings include source URLs, paper citations, or file paths (not unsourced claims)",
+        "Findings include confidence assessments (high/medium/low)",
+        "SUMMARY.md contains a concise executive summary section",
+        "SUMMARY.md identifies contradictions, gaps, or open questions",
+        "SUMMARY.md includes actionable recommendations or next steps"
+      ]
+    }
+  ]
+}

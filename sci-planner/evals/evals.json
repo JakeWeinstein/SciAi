@@ -1,0 +1,23 @@
+{
+  "skill_name": "sci-planner",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Plan how to implement GPU-accelerated matrix factorization for our recommendation engine using the best approach from our research",
+      "expected_output": "A PLAN.md referencing the matrix factorization research, recommending CuPy or implicit library based on research findings, with concrete steps, success criteria, and risks",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Create a plan for benchmarking FEM solvers for a 2D Poisson equation --max-iters 2",
+      "expected_output": "A PLAN.md with steps to set up FEniCS/Firedrake, implement the Poisson problem, run benchmarks, and collect timing data. Should respect max-iters flag.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Plan a data pipeline that ingests CSV files, validates them, and loads into a SQLite database",
+      "expected_output": "A PLAN.md with concrete steps for a data pipeline. No research context should be found (unrelated topic), plan should note this and proceed from general knowledge.",
+      "files": []
+    }
+  ]
+}
